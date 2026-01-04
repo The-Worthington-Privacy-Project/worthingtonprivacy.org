@@ -1,0 +1,16 @@
+<nav class="mb-8 pb-4 border-b border-gray-200">
+  <div class="flex items-center justify-between flex-wrap">
+    <div class="flex items-center">
+      <a href="/" class="text-2xl font-bold text-gray-900 hover:text-blue-600">
+        {{ .Site.Title }}
+      </a>
+    </div>
+    <div class="flex space-x-6 mt-4 md:mt-0">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL }}" class="text-gray-700 hover:text-blue-600 font-medium">
+        {{ .Name }}
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</nav>

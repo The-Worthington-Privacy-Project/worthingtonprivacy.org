@@ -1,0 +1,81 @@
+baseURL = 'https://worthingtonprivacy.org/'
+languageCode = 'en-us'
+title = 'Worthington Privacy Project'
+theme = 'hugo-product-launch'
+
+defaultContentLanguage = "en"
+
+# Enable sections, RSS, and other page types (override theme's defaults)
+disableKinds = []
+
+# Render line-breaks in .md-files as line-breaks in HTML
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      hardWraps = true
+
+[params]
+  copyright = "© 2026 Worthington Privacy Project. All rights reserved."
+  description = "Advocating for transparent, community-controlled approaches to public safety that respect constitutional rights in Worthington, Ohio."
+
+  # Social sharing images
+  images = ["images/share-image.png"]
+
+  # Meta keywords for SEO
+  [params.meta]
+    keywords = "Worthington Ohio ALPR, Flock Safety Worthington, Worthington privacy, license plate readers, surveillance, constitutional rights, Fourth Amendment"
+
+# Tailwind CSS build configuration
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+  [[build.cachebusters]]
+    source = '(postcss|tailwind)\.config\.js'
+    target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    disableWatch = true
+    source = 'hugo_stats.json'
+    target = 'assets/notwatching/hugo_stats.json'
+
+# Main menu
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "The Issue"
+    url = "/about/"
+    weight = 2
+  [[menu.main]]
+    name = "Sources"
+    url = "/sources/"
+    weight = 3
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 4
+  [[menu.main]]
+    name = "FAQ"
+    url = "/faq/"
+    weight = 5
+  [[menu.main]]
+    name = "Take Action"
+    url = "/action/"
+    weight = 6
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 7
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
