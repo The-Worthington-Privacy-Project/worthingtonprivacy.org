@@ -1,0 +1,10 @@
+baseURL = 'https://worthingtonprivacy.org/'
+languageCode = 'en-us'
+title = 'Worthington Privacy'
+theme = 'basic'
+
+[params]
+  description = "The website for worthingtonprivacy.org"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
