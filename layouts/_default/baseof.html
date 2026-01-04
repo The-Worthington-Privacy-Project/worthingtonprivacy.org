@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default "en" }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+    <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta name="keywords" content="{{ .Site.Params.meta.keywords }}">
+
+    <!-- OpenGraph / Social -->
+    <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}">
+    <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ .Permalink }}">
+
+    <!-- Simple, clean CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+
+    <!-- RSS -->
+    {{ with .OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+    {{ end }}
+</head>
+<body>
+    {{ block "main" . }}{{ end }}
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>{{ .Site.Params.copyright }}</p>
+            <p class="footer-links">
+                <a href="/">Home</a> |
+                <a href="/about/">The Issue</a> |
+                <a href="/sources/">Sources</a> |
+                <a href="/blog/">Blog</a> |
+                <a href="/faq/">FAQ</a> |
+                <a href="/action/">Take Action</a> |
+                <a href="/contact/">Contact</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

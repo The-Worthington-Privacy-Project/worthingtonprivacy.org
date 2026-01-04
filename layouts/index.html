@@ -1,0 +1,35 @@
+{{ define "main" }}
+<div class="homepage">
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero-brand">{{ .Params.header_brand }}</h1>
+            <p class="hero-tagline">{{ .Params.header_tagline_paragraph }}</p>
+            <div class="hero-buttons">
+                {{ with .Params.header_button_cta }}
+                <a href="{{ .url }}" class="btn btn-primary">{{ .title }}</a>
+                {{ end }}
+                {{ with .Params.header_button_more }}
+                <a href="{{ .url }}" class="btn btn-secondary">{{ .title }}</a>
+                {{ end }}
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            {{ range .Site.Menus.main }}
+            <a href="{{ .URL }}">{{ .Name }}</a>
+            {{ end }}
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            {{ .Content }}
+        </div>
+    </main>
+</div>
+{{ end }}
